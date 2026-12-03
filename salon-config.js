@@ -44,6 +44,7 @@ window.salon = {
     { name: "Pose complète capsules gel + VSP", group: "Mains", price: "50 €", description: "Un allongement en capsules gel, avec une finition en vernis semi-permanent." },
     { name: "Pose complète capsules French", group: "Mains", price: "55 €", description: "Un allongement en capsules gel, avec une French." },
     { name: "Remplissage en gel", group: "Mains", price: "40 €", description: "L’entretien de votre pose au niveau de la repousse." },
+    { name: "Gainage gel", group: "Mains", price: "45 €", description: "Une couche de gel sur l’ongle naturel pour le renforcer." },
     { name: "Vernis semi-permanent sur ongles naturels", group: "Mains", price: "30 €", description: "Une couleur brillante qui tient, posée sur vos ongles naturels." },
     { name: "Semi-permanent French sur ongles naturels", group: "Mains", price: "35 €", description: "L’élégance d’une French en vernis semi-permanent." },
     { name: "Nail art selon inspiration", group: "Mains", price: "Sur devis", description: "Des motifs réalisés d’après votre inspiration." },
