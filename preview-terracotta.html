@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Aperçu terracotta · Nails by Divine</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Couleurs relevées sur les murs du salon : terracotta, corail, pêche. */
+    :root {
+      --paper: #faf6f1; --sand: #f3e9e0; --ink: #2a1d1a; --muted: #6e5a54; --line: #2a1d1a1f;
+      --terra: #b2443a; --terra-deep: #8f3229; --coral: #d9705f; --peach: #eaa98d;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 "DM Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    main { overflow-x: clip; }
+    .visit h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 22ch; margin-inline: auto; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--terra); outline-offset: 4px; }
+    .wrap { width: min(1240px, 100% - 3rem); margin-inline: auto; }
+    .serif { font-family: Fraunces, Georgia, serif; font-weight: 400; letter-spacing: -.02em; }
+    .kicker { font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--terra); }
+
+    .preview-note { background: var(--ink); color: #f6e9e2; font-size: .8125rem; text-align: center; padding: .55rem 1rem; }
+    .preview-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 76px; }
+    .logo { font-family: Fraunces, Georgia, serif; font-size: 1.5rem; letter-spacing: -.02em; }
+    .logo em { color: var(--terra); }
+    .nav-links { display: flex; gap: 2rem; font-size: .9375rem; font-weight: 500; }
+    .nav-links a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease); }
+    .nav-links a:hover { background-size: 100% 1px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 50px; padding: 0 1.5rem; border-radius: 999px; font-weight: 600; font-size: .9375rem; transition: transform .2s var(--ease), background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn-terra { background: var(--terra); color: #fff; }
+    .btn-terra:hover { background: var(--terra-deep); }
+    .btn-line { border: 1px solid var(--ink); }
+    .btn-line:hover { background: var(--ink); color: var(--paper); }
+
+    /* Accueil */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5.5rem); }
+    .hero h1 { margin: 1.25rem 0 1.5rem; font-size: clamp(3.4rem, 8.4vw, 8.2rem); line-height: .92; }
+    .hero h1 em { color: var(--terra); }
+    .hero p { max-width: 30rem; margin: 0 0 2rem; font-size: 1.125rem; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .hero-art { position: relative; aspect-ratio: 4 / 5; }
+    .blob { position: absolute; z-index: -1; }
+    .blob-a { width: 78%; aspect-ratio: 1; top: -9%; right: -14%; background: var(--peach); border-radius: 58% 42% 50% 50% / 52% 44% 56% 48%; }
+    .blob-b { width: 70%; aspect-ratio: 1.3; bottom: -8%; left: -16%; background: var(--terra); border-radius: 46% 54% 38% 62% / 60% 50% 50% 40%; }
+    .hero-photo { height: 100%; border-radius: 999px 999px 0 0; overflow: hidden; box-shadow: 0 30px 60px -30px #5a221c66; }
+    .hero-photo img { object-position: 60% 40%; }
+
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
+    .facts div { padding: 1.5rem 1.5rem 1.5rem 0; }
+    .facts div + div { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+    .facts b { display: block; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 1.6rem; letter-spacing: -.02em; }
+    .facts span { color: var(--muted); }
+
+    /* Tarifs */
+    .tarifs { padding-block: clamp(4rem, 9vw, 7.5rem); }
+    .tarifs-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; }
+    .tarifs h2, .salon h2, .visit h2 { margin: .75rem 0 0; font-size: clamp(2.6rem, 5.5vw, 5rem); line-height: 1; }
+    .tarifs-head p { max-width: 24rem; margin: 0; color: var(--muted); }
+    .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; align-items: start; }
+    .group h3 { margin: 0 0 .5rem; padding-bottom: .75rem; border-bottom: 2px solid var(--terra); font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 1.75rem; }
+    .group ul { margin: 0; padding: 0; list-style: none; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+    .row-name { font-weight: 600; }
+    .row-price { font-weight: 600; color: var(--terra); font-variant-numeric: tabular-nums; }
+    .row-desc { grid-column: 1; font-size: .9375rem; color: var(--muted); }
+    .row:hover .row-name { color: var(--terra); }
+    .group-photo { margin-top: 1.5rem; aspect-ratio: 4 / 3; border-radius: 0 0 160px 0; overflow: hidden; }
+    .group-photo img { transition: transform .5s var(--ease); object-position: center 70%; }
+    .group-photo:hover img { transform: scale(1.03); }
+    .tarifs-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2.5rem; color: var(--muted); font-size: .9375rem; }
+
+    /* Le salon : un aplat terracotta, comme le mur. */
+    .salon { position: relative; overflow: hidden; background: var(--terra); color: #fff4ee; padding-block: clamp(4rem, 9vw, 7rem); }
+    .salon::before { content: ""; position: absolute; width: 46vw; aspect-ratio: 1; right: -12vw; top: -14vw; background: var(--coral); border-radius: 50% 50% 46% 54% / 56% 48% 52% 44%; }
+    .salon-grid { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+    .salon .kicker { color: #ffd9c9; }
+    .salon p { max-width: 28rem; font-size: 1.125rem; color: #ffe9df; }
+    .salon-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .salon-photos figure { margin: 0; aspect-ratio: 3 / 4.4; overflow: hidden; border-radius: 999px 999px 0 0; }
+    .salon-photos figure:last-child { margin-top: 3.5rem; border-radius: 0 0 999px 999px; }
+    .salon-photos img { transition: transform .5s var(--ease); object-position: center 70%; }
+    .salon-photos figure:hover img { transform: scale(1.03); }
+    .btn-light { background: #fff4ee; color: var(--terra-deep); }
+
+    /* Venir */
+    .visit { padding-block: clamp(4rem, 9vw, 7rem); text-align: center; }
+    .visit .big { display: block; margin: 1.5rem 0 2rem; font-size: clamp(2rem, 5.4vw, 4.6rem); line-height: 1.05; }
+    .visit .big a { color: var(--terra); }
+    .visit .actions { justify-content: center; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.5rem; font-size: .875rem; color: var(--muted); }
+
+    .bar { display: none; }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero, .salon-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-art { width: min(100% - 2.5rem, 24rem); justify-self: center; margin-top: 1rem; }
+      .columns { grid-template-columns: minmax(0, 1fr); }
+      .tarifs-head { flex-direction: column; align-items: start; }
+      .facts { grid-template-columns: minmax(0, 1fr); }
+      .facts div, .facts div + div { padding: 1.1rem 0; border-left: 0; }
+      .facts div + div { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 2rem); }
+      .nav .btn { display: none; }
+      .actions .btn { flex: 1 1 100%; }
+      body { padding-bottom: 64px; }
+      .bar { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: 1fr 1.3fr 1fr; background: var(--paper); border-top: 1px solid var(--line); }
+      .bar a { display: grid; place-items: center; min-height: 64px; font-weight: 600; color: var(--terra-deep); }
+      .bar a:nth-child(2) { background: var(--terra); color: #fff; }
+    }
+    @keyframes enter { from { opacity: 0; transform: translateY(18px); } }
+    @keyframes grow { from { transform: scale(.6); opacity: 0; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy > * { animation: enter .8s var(--ease) backwards; }
+      .hero-copy > :nth-child(2) { animation-delay: 80ms; }
+      .hero-copy > :nth-child(3) { animation-delay: 160ms; }
+      .hero-copy > :nth-child(4) { animation-delay: 240ms; }
+      .hero-photo { animation: enter 1s var(--ease) .1s backwards; }
+      .blob { animation: grow 1.2s var(--ease) .25s backwards; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+  <script src="salon-config.js" defer></script>
+</head>
+<body>
+  <p class="preview-note">Aperçu de la direction « terracotta ». Le site actuel reste sur <a href="index.html">index.html</a>.</p>
+  <header class="wrap nav">
+    <a class="logo" href="#">Nails <em>by Divine</em></a>
+    <nav class="nav-links" aria-label="Navigation"><a href="#tarifs">Tarifs</a><a href="#salon">Le salon</a><a href="#venir">Nous trouver</a></nav>
+    <a class="btn btn-terra" href="#venir">Prendre rendez-vous</a>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <div class="kicker">Prothésiste ongulaire · La Madeleine</div>
+        <h1 class="serif">La beauté jusqu’au bout <em>des ongles.</em></h1>
+        <p>Gel, semi-permanent, French et nail art, pour les mains et les pieds. Un café vous attend à deux pas de Lille.</p>
+        <div class="actions"><a class="btn btn-terra" href="#venir">Prendre rendez-vous</a><a class="btn btn-line" href="tel:+33766786989">07 66 78 69 89</a></div>
+      </div>
+      <div class="hero-art">
+        <span class="blob blob-a" aria-hidden="true"></span><span class="blob blob-b" aria-hidden="true"></span>
+        <div class="hero-photo"><img src="assets/hero_nails.webp" alt="Manucure rose poudré en amande" fetchpriority="high"></div>
+      </div>
+    </section>
+
+    <div class="wrap facts">
+      <div><b>Lun – Sam</b><span>9h – 19h, sur rendez-vous</span></div>
+      <div><b>Dès 30 €</b><span>Semi-permanent mains ou pieds</span></div>
+      <div><b>La Madeleine</b><span>Rue du Président Georges Pompidou</span></div>
+    </div>
+
+    <section class="wrap tarifs" id="tarifs">
+      <div class="tarifs-head">
+        <div><div class="kicker">Carte des prestations</div><h2 class="serif">Nos tarifs</h2></div>
+        <p>Des prix clairs, sans surprise. Choisissez votre prestation, nous fixons le créneau ensemble.</p>
+      </div>
+      <div class="columns" id="columns"></div>
+      <div class="tarifs-foot"><span>VSP : vernis semi-permanent. Tarifs susceptibles d’être modifiés.</span><a class="btn btn-terra" href="#venir">Réserver une prestation</a></div>
+    </section>
+
+    <section class="salon" id="salon">
+      <div class="wrap salon-grid">
+        <div>
+          <div class="kicker">Le salon</div>
+          <h2 class="serif">Un salon lumineux, aux couleurs chaudes.</h2>
+          <p>Des murs terracotta et pêche, un fauteuil en velours et la lumière du jour. Installez-vous : un café et une petite douceur vous attendent.</p>
+          <a class="btn btn-light" href="#venir">Venir au salon</a>
+        </div>
+        <div class="salon-photos">
+          <figure><img src="assets/salon_poste.webp" alt="Le poste de manucure devant le mur terracotta" loading="lazy"></figure>
+          <figure><img src="assets/salon_etageres.webp" alt="Les étagères de vernis et l’espace d’accueil" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap visit" id="venir">
+      <div class="kicker">Nous trouver</div>
+      <h2 class="serif">Rue du Président Georges Pompidou, La Madeleine.</h2>
+      <span class="big serif">Appelez le <a href="tel:+33766786989">07 66 78 69 89</a></span>
+      <div class="actions"><a class="btn btn-terra" href="tel:+33766786989">Appeler le salon</a><a class="btn btn-line" href="https://maps.app.goo.gl/GE5KmdCNKKdjW6Hd9" target="_blank" rel="noopener noreferrer">Voir l’itinéraire</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap">© Nails by Divine · Prothésiste ongulaire à La Madeleine · Instagram @nails_by_divine</div></footer>
+  <nav class="bar" aria-label="Accès rapide"><a href="tel:+33766786989">Appeler</a><a href="#tarifs">Tarifs</a><a href="https://maps.app.goo.gl/GE5KmdCNKKdjW6Hd9" target="_blank" rel="noopener noreferrer">Itinéraire</a></nav>
+
+  <script>
+    addEventListener("DOMContentLoaded", () => {
+      const columns = document.getElementById("columns");
+      const services = window.salon.services;
+      for (const group of new Set(services.map(s => s.group))) {
+        const box = document.createElement("div");
+        box.className = "group";
+        const title = document.createElement("h3");
+        title.textContent = group;
+        const list = document.createElement("ul");
+        for (const s of services.filter(item => item.group === group)) {
+          const li = document.createElement("li");
+          li.className = "row";
+          for (const [cls, text] of [["row-name", s.name], ["row-price", s.price], ["row-desc", s.description]]) {
+            const span = document.createElement("span");
+            span.className = cls;
+            span.textContent = text;
+            li.append(span);
+          }
+          list.append(li);
+        }
+        box.append(title, list);
+        if (group === "Pieds") {
+          const fig = document.createElement("figure");
+          fig.className = "group-photo";
+          fig.style.margin = "1.5rem 0 0";
+          fig.innerHTML = '<img src="assets/inspiration_french.webp" alt="French manucure avec un café et une madeleine" loading="lazy">';
+          box.append(fig);
+        }
+        columns.append(box);
+      }
+    });
+  </script>
+</body>
+</html>
