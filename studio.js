@@ -212,10 +212,10 @@ const businessData = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Prestations",
+    // Une prestation « sur devis » n'a pas de prix fixe : on la déclare sans prix.
     itemListElement: config.services.map(service => ({
       "@type": "Offer",
-      price: euros(service.price),
-      priceCurrency: "EUR",
+      ...(euros(service.price) ? { price: euros(service.price), priceCurrency: "EUR" } : {}),
       itemOffered: { "@type": "Service", name: service.name, description: service.description }
     }))
   }
