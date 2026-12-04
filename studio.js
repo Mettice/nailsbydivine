@@ -7,7 +7,7 @@ const create = (tag, content, className) => {
   return element;
 };
 
-for (const field of ["address", "city", "instagram", "maps"]) {
+for (const field of ["address", "city", "instagram", "tiktok", "maps"]) {
   document.querySelectorAll(`[data-${field}]`).forEach(element => {
     if (element instanceof HTMLAnchorElement) element.href = config[field];
     else element.textContent = config[field];
@@ -207,7 +207,7 @@ const businessData = {
   areaServed: ["La Madeleine", "Lille", "Marcq-en-Barœul", "Saint-André-lez-Lille"],
   priceRange: "€€",
   currenciesAccepted: "EUR",
-  sameAs: [config.instagram],
+  sameAs: [config.instagram, config.tiktok].filter(Boolean),
   hasMap: config.maps,
   hasOfferCatalog: {
     "@type": "OfferCatalog",

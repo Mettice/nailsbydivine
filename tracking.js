@@ -40,7 +40,7 @@
 
   // Événements du site → équivalents Meta. « booking_click » est la conversion principale.
   const metaEvents = { booking_click: "Schedule", service_select: "ViewContent", directions_click: "FindLocation",
-    phone_click: "Contact", instagram_click: "Contact", shade_select: "CustomizeProduct" };
+    phone_click: "Contact", instagram_click: "Contact", tiktok_click: "Contact", shade_select: "CustomizeProduct" };
   window.salonTrack = (name, params = {}) => {
     if (!loaded) return;
     if (googleId) {
@@ -58,6 +58,7 @@
     else if (link.classList.contains("menu-row")) salonTrack("service_select", { content_name: link.dataset.name });
     else if (link.matches("[data-maps]")) salonTrack("directions_click");
     else if (link.matches("[data-instagram]")) salonTrack("instagram_click");
+    else if (link.matches("[data-tiktok]")) salonTrack("tiktok_click");
     else if (link.protocol === "tel:") salonTrack("phone_click");
   });
 

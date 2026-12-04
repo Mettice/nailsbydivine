@@ -2,7 +2,8 @@
 window.salon = {
   address: "88 bis rue du Président Georges Pompidou",
   city: "59110 La Madeleine, France",
-  instagram: "https://www.instagram.com/nails_by_divine/",
+  instagram: "https://www.instagram.com/nails_by_divine_/",
+  tiktok: "https://www.tiktok.com/@nailsbydivine59",
   maps: "https://maps.app.goo.gl/GE5KmdCNKKdjW6Hd9",
   /* Adresse publique du site, sans barre finale, ex. "https://www.nailsbydivine.fr". Utilisée pour le référencement. */
   siteUrl: "https://nailsbydivine.fr",

@@ -341,3 +341,17 @@ section { scroll-margin-top: 90px; }
   .menu-price { transition: transform .25s var(--ease); }
   .menu-row:active .menu-price { transform: translateX(0) scale(.97); }
 }
+
+/* Réseaux sociaux */
+.ico { width: 1.15em; height: 1.15em; flex: none; }
+.social { display: flex; gap: .6rem; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--rose-deep); transition: transform .2s var(--ease), background .2s, color .2s; }
+.social a:hover { transform: translateY(-2px); background: var(--rose-deep); color: #fff; }
+.social .ico { width: 20px; height: 20px; }
+.social-light { margin: 0 0 1.25rem; }
+.social-light a { border-color: #ffffff40; color: #fff9f5; }
+.social-light a:hover { background: #fff9f5; color: #38262b; }
+.follow-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.newsletter .btn, .booking-actions .btn { gap: .6rem; }
+@media (max-width: 760px) { .follow-actions .btn { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .social a { transition: none; } .social a:hover { transform: none; } }
