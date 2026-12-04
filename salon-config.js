@@ -35,9 +35,9 @@ window.salon = {
   announcement: "Ouvert du lundi au samedi · 9h – 19h · Sur rendez-vous",
   interiorPhoto: "assets/salon_vue.webp",
   booking: {
-    enabled: false,
-    url: "",
-    embedUrl: "",
+    enabled: true,
+    url: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1uVlVVXOC0xop3-0ALjVq6q8Z-oSFjXC-1SkdbD7gi9TAQ49-cpzwC7fKg5bzUBusFkeUZKWIW",
+    embedUrl: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1uVlVVXOC0xop3-0ALjVq6q8Z-oSFjXC-1SkdbD7gi9TAQ49-cpzwC7fKg5bzUBusFkeUZKWIW?gv=true",
     cancellation: ""
   },
   /* Carte des prestations du salon. « minutes » est facultatif. VSP : vernis semi-permanent. */
